@@ -151,7 +151,7 @@ export default function Home() {
                   { label: t("nav.recommender"), tab: "recommender" },
                   { label: t("nav.budget"), tab: "budget" },
                   { label: t("nav.savings"), tab: "savings" },
-                  { label: t("nav.subscriptions"), tab: "subscriptions" },
+                  { label: t("nav.education"), tab: "education" },
                 ].map(({ label, tab }) => (
                   <button
                     key={tab}
