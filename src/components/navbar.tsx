@@ -16,8 +16,6 @@ const tabs = [
   { id: "dashboard", labelKey: "nav.dashboard" },
   { id: "debt", labelKey: "nav.debt" },
   { id: "recommender", labelKey: "nav.recommender" },
-  { id: "budget", labelKey: "nav.budget" },
-  { id: "savings", labelKey: "nav.savings" },
   { id: "education", labelKey: "nav.education" },
 ];
 
@@ -52,7 +50,7 @@ export function Navbar({ activeTab, setActiveTab }: NavbarProps) {
               {language === "ja" ? "家計管理" : "KakeiKanri"}
             </span>
             <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold tracking-wider uppercase hidden sm:block">
-              {language === "ja" ? "資産・債務マネージャー" : "Wealth & Budget Manager"}
+              {language === "ja" ? "AIチャットアシスタント" : "AI Chat Assistant"}
             </span>
           </div>
         </button>

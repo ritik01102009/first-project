@@ -2,265 +2,143 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { usePageMetadata } from "@/hooks/use-metadata";
 import { Navbar } from "@/components/navbar";
-import { SlideWrapper } from "@/components/slide-wrapper";
-import { DashboardOverview } from "@/components/dashboard-overview";
-import { DebtPayoffCalculator } from "@/components/debt-payoff-calculator";
-import { SmartDebtRecommender } from "@/components/smart-debt-recommender";
-import { BudgetTracker } from "@/components/budget-tracker";
-import { SavingsTracker } from "@/components/savings-tracker";
-import { EducationSection } from "@/components/education-section";
-import { FaqSection } from "@/components/faq-section";
+import { OtariChatbot } from "@/components/OtariChatbot";
 import { SakuraOverlay } from "@/components/sakura-overlay";
 import { useLanguage } from "@/components/providers/language-provider";
-import { Heart, Shield, FileText, Globe, BarChart3 } from "lucide-react";
-
-const TABS_ORDER = ["dashboard", "debt", "recommender", "budget", "savings", "education"];
+import { Heart, Shield, Globe, Bot } from "lucide-react";
 
 export default function Home() {
   const { t, language, setLanguage } = useLanguage();
-  usePageMetadata({
-    title: t("hero.title_lead"),
-    description: t("hero.description"),
-    extraKeywords: ["budget app", "debt calculator", "financial freedom"],
-    openGraph: {
-      title: t("hero.title_lead"),
-      description: t("hero.description"),
-      type: "website",
-      images: [
-        {
-          url: "https://kakeikanri.com/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: t("hero.title_highlight"),
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("hero.title_lead"),
-      description: t("hero.description"),
-      image: "https://kakeikanri.com/twitter-image.png",
-    },
-    schema: [
-      {
-        type: "WebPage",
-        data: {
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: t("hero.title_highlight"),
-          description: t("hero.description"),
-          url: "https://kakeikanri.com",
-          inLanguage: language,
-          isPartOf: {
-            "@type": "Website",
-            name: t("footer.brand_description"),
-          },
-        },
-      },
-      {
-        type: "Organization",
-        data: {
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: language === "ja" ? "家計管理" : "KakeiKanri",
-          description: t("footer.brand_description"),
-          url: "https://kakeikanri.com",
-          logo: "https://kakeikanri.com/logo.jpg",
-        },
-      },
-    ],
-  });
-  const [activeTab, setActiveTab] = useState<string>("dashboard");
-  const [prevTab, setPrevTab] = useState<string>("dashboard");
-
-  const handleTabChange = (newTab: string) => {
-    setPrevTab(activeTab);
-    setActiveTab(newTab);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const prevIndex = TABS_ORDER.indexOf(prevTab);
-  const currentIndex = TABS_ORDER.indexOf(activeTab);
-  const slideDirection = currentIndex >= prevIndex ? "left" : "right";
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
       {/* Ambient Drifting Sakura Blossom Animation */}
       <SakuraOverlay />
 
-      {/* Header / Navbar with Language Icon & Theme toggle */}
-      <Navbar activeTab={activeTab} setActiveTab={handleTabChange} />
+      {/* Header */}
+      <Navbar activeTab="dashboard" setActiveTab={() => {}} />
 
-      {/* Main Content Body */}
+      {/* Main Content - freellmapi AI Chat Hero */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-8">
-        <div className="wrap">
-          <SlideWrapper activeKey={activeTab} direction={slideDirection}>
-            {activeTab === "dashboard" && <DashboardOverview onNavigate={handleTabChange} />}
-            {activeTab === "debt" && <DebtPayoffCalculator />}
-            {activeTab === "recommender" && <SmartDebtRecommender onNavigate={handleTabChange} />}
-            {activeTab === "budget" && <BudgetTracker />}
-            {activeTab === "savings" && <SavingsTracker />}
-            {activeTab === "education" && <EducationSection />}
-          </SlideWrapper>
+        {/* Hero Section - freellmapi AI */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400 border border-emerald-200/30 dark:border-emerald-900/30 mb-4 text-sm font-semibold">
+            <Bot className="w-4 h-4" />
+            <span>Powered by freellmapi</span>
+          </div>
+          <h1 className="text-4xl lg:text-6xl font-black text-slate-800 dark:text-slate-100 tracking-tight mb-6">
+            {language === "ja" ? "freellmapi AI チャット" : "freellmapi AI Chat"}
+          </h1>
+          <p className="text-lg lg:text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            {language === "ja"
+              ? "フリルAI APIに接続した知能チャットアシスタント。質問、相談、創作、アイデア出しなど、あらゆる会話をサポートします。"
+              : "FreeLLM API connected AI chat assistant. Questions, consultations, ideation, brainstorming — all your conversations supported."}
+          </p>
         </div>
-        {/* FAQ Section */}
-        <FaqSection />
+
+        {/* freellmapi Chat Panel */}
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-8 lg:p-12 max-w-4xl mx-auto">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 rounded-lg bg-emerald-500 flex items-center justify-center">
+                <Bot className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h3 className="font-bold text-slate-800 dark:text-slate-100">
+                  {language === "ja" ? "freellmapi チャット" : "freellmapi Chat"}
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {language === "ja" ? "フリルAI API 接続チャットアシスタント" : "Connected to freellmapi API"}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                {language === "ja" ? "オンライン" : "Online"}
+              </span>
+            </div>
+          </div>
+          <OtariChatbot />
+        </div>
+
+        {/* Features Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 max-w-5xl mx-auto">
+          <div className="rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 hover:shadow-md transition-shadow">
+            <div className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center mb-4">
+              <Shield className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            </div>
+            <h4 className="font-bold text-slate-800 dark:text-slate-100 mb-2">
+              {language === "ja" ? "プライバシー第一" : "Privacy First"}
+            </h4>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              {language === "ja"
+                ? "会話データは安全に処理されます。freellmapi経由でエンドツーエンドの保護を実現。"
+                : "Conversation data processed securely. End-to-end protection via freellmapi."}
+            </p>
+          </div>
+          <div className="rounded-xl bg-white dark:bg-bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 hover:shadow-md transition-shadow">
+            <div className="w-10 h-10 rounded-lg bg-purple-50 dark:bg-purple-900/20 flex items-center justify-center mb-4">
+              <Bot className="w-5 h-5 text-purple-600 dark:text-purple-400" />
+            </div>
+            <h4 className="font-bold text-slate-800 dark:text-slate-100 mb-2">
+              {language === "ja" ? "多言語対応" : "Multilingual"}
+            </h4>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              {language === "ja"
+                ? "日本語、英語など複数の言語で自然な会話が可能です。"
+                : "Natural conversation in Japanese, English, and multiple languages."}
+            </p>
+          </div>
+          <div className="rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 hover:shadow-md transition-shadow">
+            <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center mb-4">
+              <Globe className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+            </div>
+            <h4 className="font-bold text-slate-800 dark:text-slate-100 mb-2">
+              {language === "ja" ? "フリルAI接続" : "freellmapi Connected"}
+            </h4>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              {language === "ja"
+                ? "freellmapiエンドポイント経由でAIモデルにアクセス。高速・信頼性の高い推論。"
+                : "Access AI models via freellmapi endpoint. Fast, reliable inference."}
+            </p>
+          </div>
+        </div>
       </main>
 
       {/* Footer */}
-      <footer className="w-full border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm py-10 px-4 lg:px-8 mt-12 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto space-y-8">
-          {/* Top row */}
-          <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
-            {/* Brand */}
-            <div className="space-y-3 max-w-xs">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl overflow-hidden flex items-center justify-center shadow-sm border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800">
-                  <Image
-                    src="/logo.jpg"
-                    alt="KakeiKanri Logo"
-                    width={32}
-                    height={32}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <span className="font-black text-slate-800 dark:text-slate-100 text-base">
-                  {language === "ja" ? "家計管理" : "KakeiKanri"}
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                {t("footer.brand_description")}
-              </p>
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Shield className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                <span>{t("footer.privacy")}</span>
-              </div>
-            </div>
-
-            {/* Navigation links grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs">
-              {/* Tools Column */}
-              <div className="space-y-2.5">
-                <p className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[10px]">
-                  {t("footer.tools_heading")}
-                </p>
-                {[
-                  { label: t("nav.debt"), tab: "debt" },
-                  { label: t("nav.recommender"), tab: "recommender" },
-                  { label: t("nav.budget"), tab: "budget" },
-                  { label: t("nav.savings"), tab: "savings" },
-                  { label: t("nav.education"), tab: "education" },
-                ].map(({ label, tab }) => (
-                  <button
-                    key={tab}
-                    onClick={() => handleTabChange(tab)}
-                    className="block text-slate-500 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors text-left cursor-pointer"
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Education Column */}
-              <div className="space-y-2.5">
-                <p className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[10px]">
-                  {t("footer.learn_heading")}
-                </p>
-                {[
-                  { label: language === "ja" ? "スノーボール返済法" : "Debt Snowball", tab: "education" },
-                  { label: language === "ja" ? "アバランチ返済法" : "Debt Avalanche", tab: "education" },
-                  { label: language === "ja" ? "50/30/20 家計ルール" : "50/30/20 Rule", tab: "education" },
-                  { label: language === "ja" ? "生活防衛資金の作り方" : "Emergency Fund", tab: "education" },
-                ].map(({ label, tab }) => (
-                  <button
-                    key={label}
-                    onClick={() => handleTabChange(tab)}
-                    className="block text-slate-500 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors text-left cursor-pointer"
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              {/* Features Column */}
-              <div className="space-y-2.5">
-                <p className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[10px]">
-                  {t("footer.features_heading")}
-                </p>
-                {[
-                  { label: t("footer.pdf_export"), icon: FileText },
-                  { label: t("footer.multi_language"), icon: Globe },
-                  { label: t("footer.strategy_compare"), icon: BarChart3 },
-                  { label: t("footer.privacy_first"), icon: Shield },
-                ].map(({ label, icon: Icon }) => (
-                  <div key={label} className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                    <Icon className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                    <span>{label}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Dashboard Column */}
-              <div className="space-y-2.5">
-                <p className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[10px]">
-                  {t("footer.dashboard_heading")}
-                </p>
-                {[
-                  { label: t("nav.dashboard"), tab: "dashboard" },
-                  { label: t("nav.debt"), tab: "debt" },
-                  { label: t("nav.recommender"), tab: "recommender" },
-                  { label: t("nav.education"), tab: "education" },
-                ].map(({ label, tab }) => (
-                  <button
-                    key={label}
-                    onClick={() => handleTabChange(tab)}
-                    className="block text-slate-500 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors text-left cursor-pointer"
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
+      <footer className="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-sm py-8 px-4 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+          <div className="flex items-center gap-2">
+            <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline mx-0.5" />
+            <span>{language === "ja" ? "安心・正確な設計で" : "Built with precision &"}</span>
           </div>
-
-          {/* Divider */}
-          <div className="border-t border-slate-200 dark:border-slate-800" />
-
-          {/* Bottom row: Copyright, Heart message, Language toggle */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
-            <span>© {new Date().getFullYear()} {t("footer.copyright")}</span>
-            <div className="flex items-center gap-1">
-              <span>{language === "ja" ? "安心・正確な設計で" : "Built with precision &"}</span>
-              <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline mx-0.5" />
-              <span>{t("footer.built_for")}</span>
-            </div>
-            {/* Quick Language Switcher in Footer */}
-            <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
-              <button
-                onClick={() => setLanguage("ja")}
-                className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
-                  language === "ja"
-                    ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs"
-                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-                }`}
-                aria-label="日本語"
-              >
-                日本語
-              </button>
-              <button
-                onClick={() => setLanguage("en")}
-                className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
-                  language === "en"
-                    ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs"
-                    : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
-                }`}
-                aria-label="English"
-              >
-                EN
-              </button>
-            </div>
+          <span>© {new Date().getFullYear()} freellmapi AI Chat</span>
+          {/* Quick Language Switcher */}
+          <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-200 dark:border-slate-700">
+            <button
+              onClick={() => setLanguage("ja")}
+              className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+                language === "ja"
+                  ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs"
+                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+              }`}
+              aria-label="日本語"
+            >
+              日本語
+            </button>
+            <button
+              onClick={() => setLanguage("en")}
+              className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+                language === "en"
+                  ? "bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs"
+                  : "text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+              }`}
+              aria-label="English"
+            >
+              EN
+            </button>
           </div>
         </div>
       </footer>

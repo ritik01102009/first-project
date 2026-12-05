@@ -3,11 +3,11 @@
 import React, { useState } from "react";
 import {
   TrendingDown,
-  PiggyBank,
   CreditCard,
   BarChart3,
   BookOpen,
   ShieldCheck,
+  Bot,
   ArrowRight,
   Sparkles,
   CheckCircle2,
@@ -32,16 +32,17 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
 
   const tools = [
     {
-      id: "budget",
+      id: "chat",
       num: "01",
-      title: isJa ? "直感的な家計管理" : "Intuitive Budget Tracker",
-      subtitle: isJa ? "古典家計簿4大柱" : "Kakeibo 4-Pillar Matrix",
+      title: isJa ? "freellmapi AI チャット" : "freellmapi AI Chat",
+      subtitle: isJa ? "フリルAI API 接続チャット" : "Connected to freellmapi API",
       description: isJa
-        ? "消費・浪費・教養投資・予備の4大柱で支出を整流化。リアルタイムの円弧チャートと日別推移カーブで支出ペースを把握。"
-        : "Categorize spending into Needs, Wants, Culture, and Reserves. Monitor daily spending velocity and category balance with live analytics.",
-      color: "from-amber-600 to-rose-600",
-      accent: "text-rose-600 dark:text-rose-400",
-      bg: "bg-rose-500/10",
+        ? "自由な会話、質問、相談、アイデア出し。freellmapi経由でAIアシスタントと対話。"
+        : "Free conversation, questions, consultations, ideation. Chat with AI via freellmapi API.",
+      icon: Bot,
+      color: "from-emerald-600 to-teal-500",
+      accent: "text-emerald-600 dark:text-emerald-400",
+      bg: "bg-emerald-500/10",
     },
     {
       id: "debt",
@@ -57,21 +58,8 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
       bg: "bg-emerald-500/10",
     },
     {
-      id: "savings",
-      num: "03",
-      icon: PiggyBank,
-      title: isJa ? "心静かな貯蓄目標" : "Mindful Savings Goals",
-      subtitle: isJa ? "生活防衛資金・目標追跡" : "Emergency Cushion & Milestones",
-      description: isJa
-        ? "生活防衛資金や特別支出の目標を設定し、進捗リングで可視化。焦りのない持続可能な資産形成ルーティンを確立。"
-        : "Establish emergency reserves and life milestones. Track steady progress rings without financial anxiety.",
-      color: "from-amber-500 to-yellow-600",
-      accent: "text-amber-600 dark:text-amber-400",
-      bg: "bg-amber-500/10",
-    },
-    {
       id: "recommender",
-      num: "04",
+      num: "03",
       icon: BarChart3,
       title: isJa ? "最適返済診断 (AI)" : "Smart Method Finder",
       subtitle: isJa ? "4問の診断で道筋を発見" : "4-Question Strategy Quiz",
@@ -192,8 +180,8 @@ export function DashboardOverview({ onNavigate }: DashboardOverviewProps) {
 
           {/* Call-to-Action Buttons */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-            <button
-              onClick={() => onNavigate("budget")}
+              <button
+              onClick={() => onNavigate("dashboard")}
               className="btn-sheen px-6 py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>{isJa ? "家計簿・予算を記録する" : "Open Budget Tracker"}</span>
